@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "desktop-tutor-ai"
+version = "0.1.0"
+description = "Tutor de estudos para Windows com captura de tela controlada pelo usuário"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic~=2.25",
+    "comtypes~=1.4",
+    "httpx2~=2.0",
+    "keyring~=25.0",
+    "mss~=10.2",
+    "numpy~=2.5",
+    "onnxruntime~=1.20",
+    "pillow~=13.0",
+    "PySide6-Essentials~=6.12",
+    "pywin32>=312",
+    "rapidocr~=3.10",
+    "windows-capture~=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+desktop-tutor = "desktop_tutor.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+markers = [
+    "desktop: abre janelas fictícias e exige uma sessão gráfica do Windows",
+    "browser: abre o Edge com um perfil temporário",
+]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
